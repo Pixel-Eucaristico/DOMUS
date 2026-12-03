@@ -2,5 +2,225 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "timezone": "America/Sao_Paulo",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 8,
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Require Dependency Dashboard approval for major updates",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Require Dependency Dashboard approval for 0.x minor updates (potentially breaking)",
+      "matchCurrentVersion": "/^0\\./",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Expo SDK & Expo-managed packages: disable major updates (upgrade via `npx expo install expo@latest && npx expo install --fix`)",
+      "matchPackageNames": [
+        "expo",
+        "expo-*",
+        "@expo/*",
+        "babel-preset-expo",
+        "eslint-config-expo",
+        "react",
+        "react-dom",
+        "@types/react",
+        "react-native",
+        "react-native-web",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-screens",
+        "react-native-safe-area-context",
+        "react-native-svg",
+        "react-native-webview",
+        "react-native-worklets",
+        "react-native-view-shot",
+        "react-native-keyboard-controller",
+        "lottie-react-native",
+        "@react-native-async-storage/async-storage",
+        "@shopify/flash-list"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Expo-pinned React/React Native packages: disable minor updates outside an Expo SDK upgrade",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "react-native",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-screens",
+        "react-native-safe-area-context",
+        "react-native-svg",
+        "react-native-webview",
+        "react-native-worklets",
+        "react-native-view-shot",
+        "react-native-keyboard-controller",
+        "lottie-react-native",
+        "@react-native-async-storage/async-storage",
+        "@shopify/flash-list",
+        "expo-share-intent"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Babel React Compiler plugin: keep aligned with Expo SDK",
+      "matchPackageNames": [
+        "babel-plugin-react-compiler"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Group Expo SDK patch updates into a single PR",
+      "matchPackageNames": [
+        "expo",
+        "expo-*",
+        "@expo/*",
+        "babel-preset-expo",
+        "eslint-config-expo"
+      ],
+      "excludePackageNames": [
+        "expo-share-intent",
+        "expo-asset",
+        "expo-audio"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "Expo SDK patch updates"
+    },
+    {
+      "description": "Patched packages (patches/*): require Dependency Dashboard approval so postinstall patch-package does not break CI",
+      "matchPackageNames": [
+        "expo-asset",
+        "expo-audio",
+        "react-native-keyboard-controller",
+        "rn-tourguide"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Skip react-native-sprinkle-toast 1.0.2 (published without .d.ts type declarations)",
+      "matchPackageNames": [
+        "react-native-sprinkle-toast"
+      ],
+      "allowedVersions": "<1.0.2 || >1.0.2"
+    },
+    {
+      "description": "Keep React Native Firebase modules strictly in sync",
+      "matchPackageNames": [
+        "@react-native-firebase/*"
+      ],
+      "groupName": "React Native Firebase"
+    },
+    {
+      "description": "Keep Tamagui packages in sync",
+      "matchPackageNames": [
+        "tamagui",
+        "@tamagui/*"
+      ],
+      "groupName": "Tamagui"
+    },
+    {
+      "description": "Group TanStack packages",
+      "matchPackageNames": [
+        "@tanstack/*"
+      ],
+      "groupName": "TanStack"
+    },
+    {
+      "description": "Group Noble crypto packages",
+      "matchPackageNames": [
+        "@noble/*"
+      ],
+      "groupName": "Noble Crypto"
+    },
+    {
+      "description": "Group Drizzle packages",
+      "matchPackageNames": [
+        "drizzle-orm",
+        "drizzle-zod",
+        "drizzle-kit"
+      ],
+      "groupName": "Drizzle"
+    },
+    {
+      "description": "Group PostgreSQL client and types",
+      "matchPackageNames": [
+        "pg",
+        "@types/pg"
+      ],
+      "groupName": "PostgreSQL (pg)"
+    },
+    {
+      "description": "Group Zod packages",
+      "matchPackageNames": [
+        "zod",
+        "zod-validation-error"
+      ],
+      "groupName": "Zod"
+    },
+    {
+      "description": "Group non-major dev tooling updates",
+      "matchPackageNames": [
+        "eslint",
+        "prettier",
+        "typescript",
+        "vitest",
+        "tsx",
+        "@babel/*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Dev tooling (non-major)"
+    },
+    {
+      "description": "Keep CI Java JDK and Node runtime versions pinned to Expo SDK 54 requirements",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "java-jdk",
+        "node"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Group non-major GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "GitHub Actions"
+    }
   ]
 }
